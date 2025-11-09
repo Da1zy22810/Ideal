@@ -1,0 +1,41 @@
+namespace Mazes
+{
+    public static class DiagonalMazeTask
+    {
+        public static void MoveOut(Robot robot, int width, int height)
+        {
+            if (height > width)
+            {
+                MoveCoordY(robot, width, height);
+            }
+            else
+                MoveCoordX(robot, width, height);
+        }
+
+        public static void MoveCoordY(Robot robot, int width, int height)
+        {
+            while (!robot.Finished)
+            {
+                for (var i = 0; i < (height - 3) / (width - 3 + 1); i++)
+                {
+                    robot.MoveTo(Direction.Down);
+                }
+                if (!robot.Finished)
+                    robot.MoveTo(Direction.Right);
+            }
+        }
+
+        public static void MoveCoordX(Robot robot, int width, int height)
+        {
+            while (!robot.Finished)
+            {
+                for (var i = 0; i < (width - 3) / (height - 3 + 1); i++)
+                {
+                    robot.MoveTo(Direction.Right);
+                }
+                if (!robot.Finished)
+                    robot.MoveTo(Direction.Down);
+            }
+        }
+    }
+}
